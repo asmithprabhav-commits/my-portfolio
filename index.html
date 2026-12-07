@@ -5,174 +5,374 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Asmith Prabhav</title>
 <meta name="description" content="Asmith Prabhav: Mathematics & Computing student building practical tools in Python and C++, mostly around security.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C62828'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000080'/%3E%3Ctext x='8' y='12' font-family='Tahoma' font-weight='700' font-size='9' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
 <style>
-  :root {
-    --bg: #ffffff; --panel: #f6f8fa; --line: #d0d7de; --text: #1f2328; --muted: #59636e; --accent: #c62828;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #ef5350; }
-  }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #008080; color: #000; overflow: hidden;
+    font: 13px/1.45 Tahoma, Verdana, "Segoe UI", sans-serif;
+  }
+  button { font: inherit; color: inherit; }
+  a { color: #0000ee; }
 
-  header { border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
-  .brand { font-weight: 700; color: var(--text); }
-  .brand span { color: var(--accent); }
-  nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
-  nav a { color: var(--muted); }
-  nav a:hover { color: var(--text); text-decoration: none; }
+  /* ---------- 3D bevels ---------- */
+  .raised { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; }
+  .sunken { background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #000, inset -1px -1px #dfdfdf; }
+  .btn { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; padding: 4px 14px; cursor: pointer; min-height: 26px; }
+  .btn:active, .btn.pressed { border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf; padding: 5px 13px 3px 15px; }
+  .btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+  a.btn { display: inline-block; color: #000; text-decoration: none; }
 
-  .intro { padding-top: 72px; padding-bottom: 56px; }
-  .intro h1 { font-size: clamp(36px, 7vw, 54px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; }
-  .intro .tag { font-size: clamp(19px, 3vw, 23px); color: var(--muted); margin: 0 0 22px; }
-  .intro p { max-width: 600px; margin: 0 0 26px; }
-  .bar { display: inline-block; width: 44px; height: 5px; background: var(--accent); margin-bottom: 22px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { text-decoration: none; filter: brightness(0.95); }
+  /* ---------- desktop icons ---------- */
+  .icons { position: absolute; top: 10px; left: 8px; display: grid; grid-auto-flow: row; gap: 6px; z-index: 1; }
+  .icon { width: 84px; background: none; border: 0; padding: 4px 2px; cursor: pointer; text-align: center; color: #fff; }
+  .icon svg { display: block; margin: 0 auto 4px; width: 34px; height: 34px; }
+  .icon span { display: inline-block; padding: 0 3px; text-shadow: 1px 1px #000; }
+  .icon:focus { outline: none; }
+  .icon:focus span, .icon.sel span { background: #000080; outline: 1px dotted #fff; text-shadow: none; }
+  .wallpaper-sign { position: absolute; right: 18px; bottom: 52px; color: #ffffffb3; text-align: right; pointer-events: none; }
+  .wallpaper-sign b { display: block; font-size: 26px; letter-spacing: 1px; color: #fff; }
 
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 24px; margin: 0 0 22px; }
-  h2::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--accent); margin-right: 10px; vertical-align: middle; }
+  /* ---------- windows ---------- */
+  .window { position: absolute; display: flex; flex-direction: column; padding: 3px; max-width: calc(100vw - 16px); max-height: calc(100vh - 54px); }
+  .window[hidden], .window.min { display: none; }
+  .title { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 3px 0 5px; background: #808080; color: #c0c0c0; font-weight: 700; user-select: none; cursor: default; }
+  .window.active .title { background: #000080; color: #fff; }
+  .title svg { width: 16px; height: 16px; flex: none; }
+  .title .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tbtn { width: 18px; height: 16px; padding: 0; display: grid; place-items: center; font: 700 11px/1 Tahoma, sans-serif; color: #000; background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080; cursor: pointer; }
+  .tbtn:active { border-color: #000 #fff #fff #000; }
+  .tbtn[data-min]::before { content: ""; width: 6px; height: 2px; background: #000; margin-top: 7px; }
+  .menubar { display: flex; gap: 2px; padding: 2px 2px; }
+  .menubar span { padding: 1px 7px; }
+  .menubar span u { text-decoration: underline; }
+  .body { overflow: auto; margin: 2px; }
+  .status { display: flex; gap: 3px; margin-top: 2px; }
+  .status div { flex: 1; padding: 1px 6px; border: 1px solid; border-color: #808080 #fff #fff #808080; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .projects { display: grid; gap: 14px; }
-  .project { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-  .project h3 { margin: 0 0 4px; font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .project h3 a { font-size: 14px; font-weight: 600; white-space: nowrap; }
-  .project p { margin: 6px 0 12px; color: var(--muted); }
-  .tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .tech li { font-size: 12.5px; border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; color: var(--text); }
+  /* notepad */
+  .notepad { padding: 10px 12px; font: 14px/1.6 "Lucida Console", Consolas, "Courier New", monospace; white-space: pre-wrap; }
+  .notepad h1 { font: 700 20px/1.3 Tahoma, sans-serif; margin: 0 0 2px; }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
-  .skills h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
-  .skills ul { margin: 0; padding-left: 18px; }
+  /* explorer */
+  .explorer { display: grid; grid-template-columns: 210px 1fr; gap: 4px; min-height: 0; flex: 1; }
+  .filelist { padding: 4px; }
+  .file { display: flex; align-items: center; gap: 8px; width: 100%; padding: 3px 5px; border: 0; background: none; text-align: left; cursor: pointer; }
+  .file svg { width: 22px; height: 22px; flex: none; }
+  .file.sel { background: #000080; color: #fff; }
+  .details { padding: 12px 14px; }
+  .details h2 { margin: 0 0 2px; font-size: 17px; }
+  .details .lang { color: #444; margin-bottom: 10px; }
+  .details p { margin: 0 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .chips li { padding: 1px 7px; border: 1px solid #808080; background: #fff; font-size: 12px; }
 
-  .contact p { margin: 0 0 18px; max-width: 600px; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  /* skills */
+  fieldset { border: 2px groove #fff; margin: 0 0 10px; padding: 6px 12px 10px; }
+  legend { padding: 0 4px; }
+  .skill { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 10px; margin: 5px 0; }
+  .meter { height: 16px; padding: 2px; display: flex; gap: 2px; }
+  .meter i { width: 9px; background: #000080; }
+  .note { color: #444; font-size: 12px; margin: 2px 0 0; }
+
+  /* dialog */
+  .dialog { display: flex; gap: 14px; padding: 14px 16px 6px; }
+  .dialog svg { width: 34px; height: 34px; flex: none; }
+  .dialog p { margin: 0 0 10px; max-width: 330px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px 10px; }
+
+  /* terminal */
+  .term { background: #000; color: #c0c0c0; font: 14px/1.45 "Lucida Console", Consolas, "Courier New", monospace; padding: 8px; cursor: text; flex: 1; min-height: 0; }
+  .term .out { white-space: pre-wrap; word-break: break-word; }
+  .term .line { display: flex; }
+  .term input { flex: 1; background: transparent; border: 0; outline: 0; color: #c0c0c0; font: inherit; caret-color: #c0c0c0; padding: 0; margin-left: 1ch; }
+  .term .hi { color: #fff; }
+
+  /* ---------- taskbar ---------- */
+  .taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: 36px; display: flex; align-items: center; gap: 4px; padding: 3px 4px; z-index: 9999; background: #c0c0c0; border-top: 2px solid #fff; box-shadow: inset 0 1px #dfdfdf; }
+  .start { display: flex; align-items: center; gap: 5px; font-weight: 700; padding: 3px 8px; }
+  .start svg { width: 18px; height: 18px; }
+  .tasks { display: flex; gap: 4px; flex: 1; min-width: 0; overflow: hidden; }
+  .task { display: flex; align-items: center; gap: 5px; width: 160px; min-width: 0; padding: 3px 7px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task svg { width: 16px; height: 16px; flex: none; }
+  .task.pressed { font-weight: 700; background: repeating-conic-gradient(#c0c0c0 0% 25%, #fff 0% 50%) 0 0 / 2px 2px; }
+  .tray { padding: 3px 10px; border: 1px solid; border-color: #808080 #fff #fff #808080; white-space: nowrap; }
+  .startmenu { position: fixed; left: 2px; bottom: 34px; z-index: 10000; display: flex; padding: 2px; }
+  .startmenu[hidden] { display: none; }
+  .startmenu .side { width: 26px; background: #000080; color: #c0c0c0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 17px Tahoma, sans-serif; padding: 8px 0; }
+  .startmenu .side b { color: #fff; }
+  .startmenu ul { list-style: none; margin: 0; padding: 0; min-width: 190px; }
+  .startmenu li > * { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border: 0; background: none; color: #000; text-decoration: none; cursor: pointer; text-align: left; }
+  .startmenu li > *:hover, .startmenu li > *:focus { background: #000080; color: #fff; outline: none; }
+  .startmenu svg { width: 24px; height: 24px; }
+  .startmenu hr { border: 0; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
+
+  /* ---------- phones: one full-screen window at a time ---------- */
+  @media (max-width: 700px) {
+    .icons { grid-template-columns: repeat(3, 84px); }
+    .window { left: 4px !important; top: 4px !important; right: 4px; bottom: 40px; width: auto !important; height: auto !important; max-height: none; }
+    .explorer { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .filelist { max-height: 160px; }
+    .wallpaper-sign { display: none; }
+    .task { width: 110px; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top">Asmith <span>Prabhav</span></a>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<!-- Inline icon set (hand-drawn SVG, basic colours) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-note" viewBox="0 0 32 32"><path d="M6 2h15l6 6v22H6z" fill="#fff" stroke="#000"/><path d="M21 2v6h6" fill="#c0c0c0" stroke="#000"/><path d="M6 2h15l6 6v3H6z" fill="#000080" opacity=".0"/><g stroke="#000080" stroke-width="1.6"><path d="M10 14h13M10 18h13M10 22h13M10 26h8"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 32 32"><path d="M2 8h10l3 3h15v17H2z" fill="#ffd800" stroke="#000"/><path d="M2 13h28" stroke="#c8a800"/></symbol>
+  <symbol id="i-skills" viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="19" fill="#c62828" stroke="#000"/><path d="M11 9V5h10v4" fill="none" stroke="#000" stroke-width="2"/><rect x="3" y="15" width="26" height="3" fill="#8e0000"/><rect x="13" y="13" width="6" height="7" fill="#c0c0c0" stroke="#000"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" fill="#fff" stroke="#000"/><path d="M3 7l13 11L29 7" fill="none" stroke="#000"/><rect x="22" y="9" width="5" height="5" fill="#c62828"/></symbol>
+  <symbol id="i-term" viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="22" fill="#c0c0c0" stroke="#000"/><rect x="4" y="6" width="24" height="16" fill="#000"/><path d="M7 10l4 3-4 3" fill="none" stroke="#c0c0c0" stroke-width="1.6"/><path d="M13 17h6" stroke="#c0c0c0" stroke-width="1.6"/><rect x="10" y="26" width="12" height="3" fill="#808080" stroke="#000"/></symbol>
+  <symbol id="i-web" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#1565c0" stroke="#000"/><path d="M3 16h26M16 3c-6 7-6 19 0 26M16 3c6 7 6 19 0 26" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M8 9c3 2 13 2 16 0M8 23c3-2 13-2 16 0" fill="none" stroke="#fff" stroke-width="1.1"/></symbol>
+  <symbol id="i-py" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M20 3v6h6" fill="#c0c0c0" stroke="#000"/><rect x="9" y="17" width="16" height="9" fill="#1565c0"/><text x="17" y="24.5" font-family="Tahoma" font-size="7" font-weight="700" fill="#ffd800" text-anchor="middle">PY</text></symbol>
+  <symbol id="i-cpp" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M20 3v6h6" fill="#c0c0c0" stroke="#000"/><rect x="9" y="17" width="16" height="9" fill="#2e7d32"/><text x="17" y="24.5" font-family="Tahoma" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">C++</text></symbol>
+  <symbol id="i-html" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M20 3v6h6" fill="#c0c0c0" stroke="#000"/><rect x="9" y="17" width="16" height="9" fill="#e65100"/><text x="17" y="24.5" font-family="Tahoma" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">HTML</text></symbol>
+  <symbol id="i-start" viewBox="0 0 32 32"><rect x="3" y="3" width="12" height="12" fill="#c62828"/><rect x="17" y="3" width="12" height="12" fill="#2e7d32"/><rect x="3" y="17" width="12" height="12" fill="#1565c0"/><rect x="17" y="17" width="12" height="12" fill="#ffd800"/></symbol>
+  <symbol id="i-info" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#000080" stroke-width="2"/><circle cx="16" cy="9.5" r="2" fill="#000080"/><rect x="14.3" y="13" width="3.4" height="11" fill="#000080"/></symbol>
+</svg>
+
+<nav class="icons" aria-label="Desktop">
+  <button class="icon" data-open="about"><svg><use href="#i-note"/></svg><span>About Me.txt</span></button>
+  <button class="icon" data-open="projects"><svg><use href="#i-folder"/></svg><span>Projects</span></button>
+  <button class="icon" data-open="skills"><svg><use href="#i-skills"/></svg><span>Skills</span></button>
+  <button class="icon" data-open="terminal"><svg><use href="#i-term"/></svg><span>Terminal</span></button>
+  <button class="icon" data-open="contact"><svg><use href="#i-mail"/></svg><span>Contact</span></button>
+  <a class="icon" href="https://github.com/asmithprabhav-commits" target="_blank" rel="noopener"><svg><use href="#i-web"/></svg><span>GitHub</span></a>
+</nav>
+
+<div class="wallpaper-sign"><b>Asmith Prabhav</b>Building logic, line by line.</div>
+
+<!-- ABOUT: notepad -->
+<section class="window raised" id="about" data-icon="i-note" data-title="About Me.txt - Notepad" style="left:120px; top:28px; width:520px; height:390px">
+  <div class="title"><svg><use href="#i-note"/></svg><span class="t">About Me.txt - Notepad</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
+  <div class="body sunken notepad" style="flex:1"><h1>Asmith Prabhav</h1>Building logic, line by line.
+
+I'm currently pursuing my Bachelor's degree in Mathematics &amp; Computing. My journey into programming started with structured problem solving, which quickly grew into an interest in writing efficient code and building interactive software.
+
+I enjoy bridging the gap between rigorous mathematical logic and practical implementation. Lately that has meant security tools: detecting brute-force logins, spotting phishing links, hashing passwords properly and experimenting with classic ciphers.
+
+&gt; Open the Projects folder to see what I've built.</div>
+</section>
+
+<!-- PROJECTS: explorer -->
+<section class="window raised" id="projects" data-icon="i-folder" data-title="C:\Projects" style="left:470px; top:150px; width:640px; height:410px">
+  <div class="title"><svg><use href="#i-folder"/></svg><span class="t">C:\Projects</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+  <div class="explorer">
+    <div class="sunken filelist body" id="filelist" role="listbox" aria-label="Projects"></div>
+    <div class="sunken details body" id="details" aria-live="polite"></div>
   </div>
-</header>
+  <div class="status"><div id="pcount">6 object(s)</div><div>Click a project to see details</div></div>
+</section>
 
-<main id="top">
-  <div class="wrap intro">
-    <span class="bar" aria-hidden="true"></span>
-    <h1>Asmith Prabhav</h1>
-    <p class="tag">Building logic, line by line.</p>
-    <p>I'm a Mathematics &amp; Computing student who likes algorithmic problem solving and building practical tools, mostly in Python and C++, and mostly around security.</p>
-    <div class="buttons">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn" href="https://github.com/asmithprabhav-commits">GitHub profile</a>
-    </div>
+<!-- SKILLS -->
+<section class="window raised" id="skills" data-icon="i-skills" data-title="Skills" hidden style="left:200px; top:70px; width:470px; height:440px">
+  <div class="title"><svg><use href="#i-skills"/></svg><span class="t">Skills</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="body" style="padding:10px 10px 4px; flex:1">
+    <fieldset><legend>Languages</legend>
+      <div class="skill"><span>Python (intermediate)</span><div class="meter sunken" title="used in 5 projects"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="skill"><span>C++</span><div class="meter sunken" title="used in 1 project"><i></i></div></div>
+      <div class="skill"><span>C</span><div class="meter sunken" title="no public project yet"></div></div>
+      <div class="skill"><span>HTML &amp; CSS</span><div class="meter sunken" title="used in 2 projects"><i></i><i></i></div></div>
+      <p class="note">Bars = number of my public projects that use it.</p>
+    </fieldset>
+    <fieldset><legend>Libraries</legend>Streamlit, Flask, Tkinter (GUI), NumPy, bcrypt, SQLite, plyer</fieldset>
+    <fieldset><legend>Tools &amp; concepts</legend>VS Code, Spyder, Git &amp; GitHub, algorithmic logic, security basics</fieldset>
   </div>
+</section>
 
-  <section id="about">
-    <div class="wrap">
-      <h2>About</h2>
-      <p>I'm currently pursuing my Bachelor's degree in Mathematics &amp; Computing. My journey into programming started with structured problem solving, which quickly grew into an interest in writing efficient code and building interactive software.</p>
-      <p>I enjoy bridging the gap between rigorous mathematical logic and practical implementation. Lately that has meant security tools: detecting brute-force logins, spotting phishing links, hashing passwords properly and experimenting with classic ciphers.</p>
-    </div>
-  </section>
+<!-- CONTACT: dialog -->
+<section class="window raised" id="contact" data-icon="i-mail" data-title="Contact" hidden style="left:260px; top:160px; width:420px">
+  <div class="title"><svg><use href="#i-mail"/></svg><span class="t">Contact</span><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="dialog"><svg><use href="#i-info"/></svg>
+    <div><p>I'm open to new opportunities and collaborations.</p><p>The easiest way to reach me is through GitHub. Have a look at my work, and feel free to open an issue on any project.</p></div>
+  </div>
+  <div class="actions"><a class="btn" href="https://github.com/asmithprabhav-commits" target="_blank" rel="noopener">Open GitHub</a><button class="btn" data-close>OK</button></div>
+</section>
 
-  <section id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
-      <div class="projects">
+<!-- TERMINAL -->
+<section class="window raised" id="terminal" data-icon="i-term" data-title="Terminal" hidden style="left:160px; top:200px; width:580px; height:330px">
+  <div class="title"><svg><use href="#i-term"/></svg><span class="t">Terminal</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="term body" id="term"><div class="out" id="tout"></div><div class="line"><span>C:\ASMITH&gt;</span><input id="tin" aria-label="Terminal command" autocomplete="off" spellcheck="false"></div></div>
+</section>
 
-        <article class="project">
-          <h3>SecureVault <a href="https://github.com/asmithprabhav-commits/securevault">View code →</a></h3>
-          <p>A login vault built with Streamlit. Passwords are hashed with bcrypt and stored in SQLite, and every login is written to an audit log that only the admin can view.</p>
-          <ul class="tech"><li>Python</li><li>Streamlit</li><li>bcrypt</li><li>SQLite</li></ul>
-        </article>
-
-        <article class="project">
-          <h3>Brute Force Detector <a href="https://github.com/asmithprabhav-commits/brute-force-detector-basic-model">View code →</a></h3>
-          <p>Reads a login log and flags any IP address with 5 or more failed logins inside 60 seconds. It saves a CSV security report and shows the alerts on a small Flask dashboard.</p>
-          <ul class="tech"><li>Python</li><li>Flask</li><li>CSV</li></ul>
-        </article>
-
-        <article class="project">
-          <h3>Link Analyzer <a href="https://github.com/asmithprabhav-commits/LINK-ANALYZER">View code →</a></h3>
-          <p>Scores a URL for common phishing signs: a raw IP address instead of a domain, an '@' that hides the real destination, hyphenated domains, unusually long links and missing HTTPS.</p>
-          <ul class="tech"><li>Python</li><li>Streamlit</li></ul>
-        </article>
-
-        <article class="project">
-          <h3>Password Maker <a href="https://github.com/asmithprabhav-commits/PASSWORD-MAKER">View code →</a></h3>
-          <p>A shift-cipher tool that encrypts and decrypts text with a single key. It wraps the alphabet with modulo 26 and keeps each letter's original case.</p>
-          <ul class="tech"><li>C++</li></ul>
-        </article>
-
-        <article class="project">
-          <h3>Notification Reminder <a href="https://github.com/asmithprabhav-commits/notification-reminder">View code →</a></h3>
-          <p>A command-line desktop reminder. It sets a custom title and message, can repeat on an interval, supports snoozing and adds a matching emoji for categories like plants, health or breaks.</p>
-          <ul class="tech"><li>Python</li><li>plyer</li><li>argparse</li></ul>
-        </article>
-
-        <article class="project">
-          <h3>This website <a href="https://github.com/asmithprabhav-commits/my-portfolio">View code →</a></h3>
-          <p>Hand-written HTML and CSS with no frameworks, with light and dark themes. Hosted on GitHub Pages.</p>
-          <ul class="tech"><li>HTML</li><li>CSS</li></ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div>
-          <h3>Languages</h3>
-          <ul><li>Python (intermediate)</li><li>C</li><li>C++</li><li>HTML &amp; CSS</li></ul>
-        </div>
-        <div>
-          <h3>Libraries</h3>
-          <ul><li>Streamlit, Flask</li><li>Tkinter (GUI)</li><li>NumPy</li><li>bcrypt, SQLite</li></ul>
-        </div>
-        <div>
-          <h3>Tools &amp; concepts</h3>
-          <ul><li>VS Code, Spyder</li><li>Git &amp; GitHub</li><li>Algorithmic logic</li><li>Security basics</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p>I'm open to new opportunities and collaborations. The easiest way to reach me is through GitHub. Have a look at my work, and feel free to open an issue on any project.</p>
-      <div class="buttons">
-        <a class="btn primary" href="https://github.com/asmithprabhav-commits">github.com/asmithprabhav-commits</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">© 2026 Asmith Prabhav. Built by hand, hosted on GitHub Pages.</div>
+<!-- START MENU + TASKBAR -->
+<div class="startmenu raised" id="startmenu" hidden>
+  <div class="side"><b>Asmith</b> Prabhav</div>
+  <ul>
+    <li><button data-open="about"><svg><use href="#i-note"/></svg>About Me</button></li>
+    <li><button data-open="projects"><svg><use href="#i-folder"/></svg>Projects</button></li>
+    <li><button data-open="skills"><svg><use href="#i-skills"/></svg>Skills</button></li>
+    <li><button data-open="terminal"><svg><use href="#i-term"/></svg>Terminal</button></li>
+    <li><button data-open="contact"><svg><use href="#i-mail"/></svg>Contact</button></li>
+    <li><hr></li>
+    <li><a href="https://github.com/asmithprabhav-commits" target="_blank" rel="noopener"><svg><use href="#i-web"/></svg>GitHub profile</a></li>
+  </ul>
+</div>
+<footer class="taskbar">
+  <button class="btn start" id="startbtn" aria-expanded="false" aria-controls="startmenu"><svg><use href="#i-start"/></svg>Start</button>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray" id="clock">--:--</div>
 </footer>
 
+<script>
+const PROJECTS = [
+  { name: "SecureVault", file: "securevault.py", icon: "i-py", lang: "Python",
+    repo: "https://github.com/asmithprabhav-commits/securevault",
+    text: "A login vault built with Streamlit. Passwords are hashed with bcrypt and stored in SQLite, and every login is written to an audit log that only the admin can view.",
+    tech: ["Python", "Streamlit", "bcrypt", "SQLite"] },
+  { name: "Brute Force Detector", file: "detector.py", icon: "i-py", lang: "Python",
+    repo: "https://github.com/asmithprabhav-commits/brute-force-detector-basic-model",
+    text: "Reads a login log and flags any IP address with 5 or more failed logins inside 60 seconds. It saves a CSV security report and shows the alerts on a small Flask dashboard.",
+    tech: ["Python", "Flask", "CSV"] },
+  { name: "Link Analyzer", file: "analyzer.py", icon: "i-py", lang: "Python",
+    repo: "https://github.com/asmithprabhav-commits/LINK-ANALYZER",
+    text: "Scores a URL for common phishing signs: a raw IP address instead of a domain, an '@' that hides the real destination, hyphenated domains, unusually long links and missing HTTPS.",
+    tech: ["Python", "Streamlit"] },
+  { name: "Password Maker", file: "project.cpp", icon: "i-cpp", lang: "C++",
+    repo: "https://github.com/asmithprabhav-commits/PASSWORD-MAKER",
+    text: "A shift-cipher tool that encrypts and decrypts text with a single key. It wraps the alphabet with modulo 26 and keeps each letter's original case.",
+    tech: ["C++"] },
+  { name: "Notification Reminder", file: "notifier.py", icon: "i-py", lang: "Python",
+    repo: "https://github.com/asmithprabhav-commits/notification-reminder",
+    text: "A command-line desktop reminder. It sets a custom title and message, can repeat on an interval, supports snoozing and adds a matching emoji for categories like plants, health or breaks.",
+    tech: ["Python", "plyer", "argparse"] },
+  { name: "This website", file: "index.html", icon: "i-html", lang: "HTML/CSS/JS",
+    repo: "https://github.com/asmithprabhav-commits/my-portfolio",
+    text: "This desktop. Hand-written HTML, CSS and JavaScript with no frameworks or libraries. Hosted on GitHub Pages.",
+    tech: ["HTML", "CSS", "JavaScript"] },
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let z = 20;
+
+/* ---------- windows ---------- */
+function focusWin(w) {
+  $$(".window").forEach(x => x.classList.toggle("active", x === w));
+  w.style.zIndex = ++z;
+  renderTasks();
+}
+function openWin(id) {
+  const w = document.getElementById(id);
+  if (!w) return;
+  w.hidden = false; w.classList.remove("min");
+  focusWin(w);
+  if (id === "terminal") setTimeout(() => $("#tin").focus(), 0);
+  closeStart();
+}
+function closeWin(w) { w.hidden = true; w.classList.remove("active"); renderTasks(); }
+function minWin(w) { w.classList.add("min"); w.classList.remove("active"); renderTasks(); }
+
+$$(".window").forEach(w => {
+  w.addEventListener("pointerdown", () => focusWin(w));
+  $$("[data-close]", w).forEach(b => b.addEventListener("click", e => { e.stopPropagation(); closeWin(w); }));
+  $$("[data-min]", w).forEach(b => b.addEventListener("click", e => { e.stopPropagation(); minWin(w); }));
+  const bar = $(".title", w);
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest(".tbtn") || matchMedia("(max-width: 700px)").matches) return;
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    bar.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const x = Math.min(Math.max(ev.clientX - sx, -w.offsetWidth + 80), innerWidth - 80);
+      const y = Math.min(Math.max(ev.clientY - sy, 0), innerHeight - 70);
+      w.style.left = x + "px"; w.style.top = y + "px";
+    };
+    const up = () => { bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); };
+    bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", up);
+  });
+});
+$$("[data-open]").forEach(b => b.addEventListener("click", () => openWin(b.dataset.open)));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (!$("#startmenu").hidden) return closeStart();
+    const top = $$(".window").filter(w => !w.hidden && !w.classList.contains("min")).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
+    if (top && top.id !== "terminal") closeWin(top);
+  }
+});
+
+/* ---------- taskbar ---------- */
+function renderTasks() {
+  const tasks = $("#tasks"); tasks.innerHTML = "";
+  $$(".window").filter(w => !w.hidden).forEach(w => {
+    const b = document.createElement("button");
+    b.className = "btn task" + (w.classList.contains("active") ? " pressed" : "");
+    b.innerHTML = `<svg><use href="#${w.dataset.icon}"/></svg><span>${esc(w.dataset.title)}</span>`;
+    b.addEventListener("click", () => {
+      if (w.classList.contains("active")) minWin(w); else { w.classList.remove("min"); focusWin(w); }
+    });
+    tasks.appendChild(b);
+  });
+}
+function closeStart() { $("#startmenu").hidden = true; $("#startbtn").classList.remove("pressed"); $("#startbtn").setAttribute("aria-expanded", "false"); }
+$("#startbtn").addEventListener("click", e => {
+  e.stopPropagation();
+  const m = $("#startmenu"), open = m.hidden;
+  m.hidden = !open; $("#startbtn").classList.toggle("pressed", open); $("#startbtn").setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", e => { if (!e.target.closest("#startmenu")) closeStart(); });
+const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
+tick(); setInterval(tick, 15000);
+
+/* ---------- projects explorer ---------- */
+function showProject(i) {
+  const p = PROJECTS[i];
+  $$(".file").forEach((f, j) => { f.classList.toggle("sel", j === i); f.setAttribute("aria-selected", j === i); });
+  $("#details").innerHTML = `<h2>${esc(p.name)}</h2><div class="lang">${esc(p.file)} · ${esc(p.lang)}</div>
+    <p>${esc(p.text)}</p><ul class="chips">${p.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    <a class="btn" href="${p.repo}" target="_blank" rel="noopener">View code on GitHub</a>`;
+}
+PROJECTS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.className = "file"; b.setAttribute("role", "option");
+  b.innerHTML = `<svg><use href="#${p.icon}"/></svg><span>${esc(p.name)}</span>`;
+  b.addEventListener("click", () => showProject(i));
+  $("#filelist").appendChild(b);
+});
+$("#pcount").textContent = PROJECTS.length + " object(s)";
+showProject(0);
+
+/* ---------- terminal ---------- */
+const out = $("#tout"), tin = $("#tin");
+const say = (txt, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = txt; out.appendChild(d); $("#term").scrollTop = 1e9; };
+const CMDS = {
+  help: () => say("Commands: about, projects, skills, contact, github, open <name>, date, clear"),
+  about: () => say("Asmith Prabhav. Mathematics & Computing student.\nBuilding logic, line by line."),
+  projects: () => PROJECTS.forEach((p, i) => say(`${String(i + 1).padStart(2)}. ${p.name.padEnd(23)} ${p.lang}`)),
+  skills: () => say("Python (intermediate), C++, C, HTML & CSS\nStreamlit, Flask, Tkinter, NumPy, bcrypt, SQLite"),
+  contact: () => { say("Opening Contact..."); openWin("contact"); },
+  github: () => { say("Opening github.com/asmithprabhav-commits ..."); window.open("https://github.com/asmithprabhav-commits", "_blank", "noopener"); },
+  date: () => say(new Date().toString()),
+  clear: () => { out.innerHTML = ""; },
+};
+tin.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const raw = tin.value.trim(); tin.value = "";
+  say("C:\\ASMITH>" + raw, "hi");
+  if (!raw) return;
+  const [cmd, ...rest] = raw.toLowerCase().split(/\s+/);
+  if (cmd === "open") {
+    const q = rest.join(" "), i = PROJECTS.findIndex(p => p.name.toLowerCase().includes(q) || p.file.includes(q));
+    if (!q || i < 0) return say("Project not found. Type 'projects' to list them.");
+    openWin("projects"); showProject(i); return say("Opened " + PROJECTS[i].name + ".");
+  }
+  (CMDS[cmd] || (() => say(`'${cmd}' is not recognized as a command. Type 'help'.`)))();
+});
+$("#term").addEventListener("click", () => tin.focus());
+say("Asmith Prabhav [Version 2026]\nType 'help' to see what you can do.\n");
+
+/* ---------- start-up: windows from #hash, or the defaults ---------- */
+const fromHash = location.hash.slice(1).split(",").filter(id => document.getElementById(id));
+if (fromHash.length) { $$(".window").forEach(w => w.hidden = true); fromHash.forEach(openWin); }
+else { openWin("about"); openWin("projects"); }
+if (matchMedia("(max-width: 700px)").matches) { $$(".window").forEach(w => w.hidden = true); openWin(fromHash[0] || "about"); }
+</script>
 </body>
 </html>
