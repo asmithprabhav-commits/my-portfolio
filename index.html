@@ -1,203 +1,178 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-family/6.4.0/css/all.min.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asmith Prabhav</title>
+<meta name="description" content="Asmith Prabhav: Mathematics & Computing student building practical tools in Python and C++, mostly around security.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C62828'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f8fa; --line: #d0d7de; --text: #1f2328; --muted: #59636e; --accent: #c62828;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #ef5350; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
+  .brand { font-weight: 700; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .intro { padding-top: 72px; padding-bottom: 56px; }
+  .intro h1 { font-size: clamp(36px, 7vw, 54px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; }
+  .intro .tag { font-size: clamp(19px, 3vw, 23px); color: var(--muted); margin: 0 0 22px; }
+  .intro p { max-width: 600px; margin: 0 0 26px; }
+  .bar { display: inline-block; width: 44px; height: 5px; background: var(--accent); margin-bottom: 22px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(0.95); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 22px; }
+  h2::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--accent); margin-right: 10px; vertical-align: middle; }
+
+  .projects { display: grid; gap: 14px; }
+  .project { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .project h3 { margin: 0 0 4px; font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .project h3 a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .project p { margin: 6px 0 12px; color: var(--muted); }
+  .tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .tech li { font-size: 12.5px; border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; color: var(--text); }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .skills h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .skills ul { margin: 0; padding-left: 18px; }
+
+  .contact p { margin: 0 0 18px; max-width: 600px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased">
+<body>
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="text-xl font-bold tracking-wider text-cyan-400 font-mono">&lt;DEV/&gt;</a>
-            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
-                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
-                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
-                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
-            </nav>
-            <div class="md:hidden">
-                <!-- Mobile Menu Button (Can be hooked to JS) -->
-                <button class="text-slate-400 hover:text-white focus:outline-none">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
-            </div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Asmith <span>Prabhav</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap intro">
+    <span class="bar" aria-hidden="true"></span>
+    <h1>Asmith Prabhav</h1>
+    <p class="tag">Building logic, line by line.</p>
+    <p>I'm a Mathematics &amp; Computing student who likes algorithmic problem solving and building practical tools, mostly in Python and C++, and mostly around security.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://github.com/asmithprabhav-commits">GitHub profile</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I'm currently pursuing my Bachelor's degree in Mathematics &amp; Computing. My journey into programming started with structured problem solving, which quickly grew into an interest in writing efficient code and building interactive software.</p>
+      <p>I enjoy bridging the gap between rigorous mathematical logic and practical implementation. Lately that has meant security tools: detecting brute-force logins, spotting phishing links, hashing passwords properly and experimenting with classic ciphers.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <article class="project">
+          <h3>SecureVault <a href="https://github.com/asmithprabhav-commits/securevault">View code →</a></h3>
+          <p>A login vault built with Streamlit. Passwords are hashed with bcrypt and stored in SQLite, and every login is written to an audit log that only the admin can view.</p>
+          <ul class="tech"><li>Python</li><li>Streamlit</li><li>bcrypt</li><li>SQLite</li></ul>
+        </article>
+
+        <article class="project">
+          <h3>Brute Force Detector <a href="https://github.com/asmithprabhav-commits/brute-force-detector-basic-model">View code →</a></h3>
+          <p>Reads a login log and flags any IP address with 5 or more failed logins inside 60 seconds. It saves a CSV security report and shows the alerts on a small Flask dashboard.</p>
+          <ul class="tech"><li>Python</li><li>Flask</li><li>CSV</li></ul>
+        </article>
+
+        <article class="project">
+          <h3>Link Analyzer <a href="https://github.com/asmithprabhav-commits/LINK-ANALYZER">View code →</a></h3>
+          <p>Scores a URL for common phishing signs: a raw IP address instead of a domain, an '@' that hides the real destination, hyphenated domains, unusually long links and missing HTTPS.</p>
+          <ul class="tech"><li>Python</li><li>Streamlit</li></ul>
+        </article>
+
+        <article class="project">
+          <h3>Password Maker <a href="https://github.com/asmithprabhav-commits/PASSWORD-MAKER">View code →</a></h3>
+          <p>A shift-cipher tool that encrypts and decrypts text with a single key. It wraps the alphabet with modulo 26 and keeps each letter's original case.</p>
+          <ul class="tech"><li>C++</li></ul>
+        </article>
+
+        <article class="project">
+          <h3>Notification Reminder <a href="https://github.com/asmithprabhav-commits/notification-reminder">View code →</a></h3>
+          <p>A command-line desktop reminder. It sets a custom title and message, can repeat on an interval, supports snoozing and adds a matching emoji for categories like plants, health or breaks.</p>
+          <ul class="tech"><li>Python</li><li>plyer</li><li>argparse</li></ul>
+        </article>
+
+        <article class="project">
+          <h3>This website <a href="https://github.com/asmithprabhav-commits/my-portfolio">View code →</a></h3>
+          <p>Hand-written HTML and CSS with no frameworks, with light and dark themes. Hosted on GitHub Pages.</p>
+          <ul class="tech"><li>HTML</li><li>CSS</li></ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul><li>Python (intermediate)</li><li>C</li><li>C++</li><li>HTML &amp; CSS</li></ul>
         </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="min-h-[calc(100vh-4rem)] flex items-center justify-center py-20">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <p class="text-cyan-400 font-mono mb-4 tracking-widest text-sm uppercase">Hi, my name is</p>
-            <h1 class="text-5xl sm:text-7xl font-extrabold text-white tracking-tight mb-4">
-                ASMITH PRABHAV.
-            </h1>
-            <h2 class="text-3xl sm:text-5xl font-bold text-slate-400 mb-6">
-                Building logic, line by line.
-            </h2>
-            <p class="text-slate-400 max-w-xl mx-auto text-base sm:text-lg mb-10">
-                I am a MATHEMATICS & COMPUTING student having intrest in algorithmic problem solving, engineering , and creating or building innovative solutions.
-            </p>
-            <div class="flex justify-center space-x-4">
-                <a href="#projects" class="px-6 py-3 bg-transparent border border-cyan-400 text-cyan-400 rounded hover:bg-cyan-400/10 transition-all font-medium tracking-wide">
-                    View My Work
-                </a>
-                <a href="#contact" class="px-6 py-3 bg-cyan-500 text-slate-900 rounded hover:bg-cyan-400 transition-all font-bold tracking-wide">
-                    Let's Chat
-                </a>
-            </div>
+        <div>
+          <h3>Libraries</h3>
+          <ul><li>Streamlit, Flask</li><li>Tkinter (GUI)</li><li>NumPy</li><li>bcrypt, SQLite</li></ul>
         </div>
-    </section>
-
-    <hr class="border-slate-800 max-w-5xl mx-auto">
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-24 max-w-4xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-white mb-8 flex items-center gap-4">
-            <span class="text-cyan-400 font-mono text-xl"></span> About Me
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-            <div class="md:col-span-2 space-y-4 text-slate-400 text-base leading-relaxed">
-                <p>
-                    Hello! I'm currently pursuing my Bachelor's degree in <strong>MATHEMATICS & COMPUTING</strong>. My journey into programming started with structural problem-solving, which quickly evolved into a deep interest in writing efficient code and building interactive software.
-                </p>
-                <p>
-                    I enjoy bridging the gap between rigorous mathematical logic and practical implementation. Whether it's optimization, figuring out complex data structures, or experimenting with application GUIs, I'm always eager to learn and adapt to new technologies.
-                </p>
-            </div>
-            <!-- Profile Placeholder -->
-            <div class="flex justify-center">
-                <div class="relative group max-w-[240px]">
-                    <div class="absolute inset-0 border-2 border-cyan-400 rounded translate-x-3 translate-y-3 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-300"></div>
-                    <div class="relative bg-slate-800 rounded overflow-hidden aspect-square">
-                        <!-- Replace with an actual image link later -->
-                        <div class="w-full h-full flex items-center justify-center text-slate-500 bg-slate-800">
-                            <span class="text-4xl">💻</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <h3>Tools &amp; concepts</h3>
+          <ul><li>VS Code, Spyder</li><li>Git &amp; GitHub</li><li>Algorithmic logic</li><li>Security basics</li></ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <hr class="border-slate-800 max-w-5xl mx-auto">
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I'm open to new opportunities and collaborations. The easiest way to reach me is through GitHub. Have a look at my work, and feel free to open an issue on any project.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/asmithprabhav-commits">github.com/asmithprabhav-commits</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="py-24 max-w-4xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-white mb-8 flex items-center gap-4">
-            <span class="text-cyan-400 font-mono text-xl"></span> Technical Stack
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <!-- Core Languages -->
-            <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700/50">
-                <h3 class="text-white font-semibold mb-4 text-cyan-400 font-mono text-sm uppercase tracking-wider">Languages</h3>
-                <ul class="space-y-2 text-slate-300 text-sm">
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> C Programming</li>
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Python(Intermediate)</li>
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> HTML5 & CSS3</li>
-                </ul>
-            </div>
-            <!-- Frameworks & Tools -->
-            <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700/50">
-                <h3 class="text-white font-semibold mb-4 text-cyan-400 font-mono text-sm uppercase tracking-wider">Libraries & GUIs</h3>
-                <ul class="space-y-2 text-slate-300 text-sm">
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Python Tkinter (GUI)</li>
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> NumPy</li>
-    
-                </ul>
-            </div>
-            <!-- Environments -->
-            <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700/50">
-                <h3 class="text-white font-semibold mb-4 text-cyan-400 font-mono text-sm uppercase tracking-wider">Tools & Concepts</h3>
-                <ul class="space-y-2 text-slate-300 text-sm">
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Spyder / VS Code</li>
-                    <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Algorithmic Logic</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <hr class="border-slate-800 max-w-5xl mx-auto">
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="py-24 max-w-4xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-white mb-12 flex items-center gap-4">
-            <span class="text-cyan-400 font-mono text-xl"></span> Featured Projects
-        </h2>
-        
-        <div class="space-y-12">
-            <!-- Project 1 -->
-            <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-xl hover:border-slate-700 transition-all">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold text-white hover:text-cyan-400 transition-colors cursor-pointer">
-                        PERSONAL PORTFOLIO
-                    </h3>
-                
-                </div>
-                <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                    A dynamic personal portfolio website built using Python's Tkinter library, showcasing my projects, skills, and contact information in an interactive GUI format.
-                </p>
-            
-            </div>
-
-            <!-- Project 2 -->
-            <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-xl hover:border-slate-700 transition-all">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold text-white hover:text-cyan-400 transition-colors cursor-pointer">
-                        AUTOMATED DESKTOP NOTIFIER
-                    </h3>
-                
-                </div>
-                <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                    An automated desktop notifier built in C, designed to provide timely alerts and notifications based on user-defined triggers and conditions.
-                </p>
-            
-            </div>
-        </div>
-    </section>
-
-    <hr class="border-slate-800 max-w-5xl mx-auto">
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 max-w-md mx-auto px-4 text-center">
-        <p class="text-cyan-400 font-mono mb-2 text-sm">04. What's Next?</p>
-        <h2 class="text-4xl font-bold text-white mb-4">Get In Touch</h2>
-        <p class="text-slate-400 text-sm mb-8">
-            I am currently open to new opportunities and collaborations. Whether you have a question, want to discuss a project, or just want to say hi, feel free to reach out! I look forward to connecting with you.
-        </p>
-        
-        <form action="#" method="POST" class="space-y-4 text-left">
-            <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1" for="name">Name</label>
-                <input type="text" id="name" required class="w-full bg-slate-850 border border-slate-700 rounded px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 bg-slate-800/50">
-            </div>
-            <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1" for="email">Email</label>
-                <input type="email" id="email" required class="w-full bg-slate-850 border border-slate-700 rounded px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 bg-slate-800/50">
-            </div>
-            <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1" for="message">Message</label>
-                <textarea id="message" rows="4" required class="w-full bg-slate-850 border border-slate-700 rounded px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 bg-slate-800/50"></textarea>
-            </div>
-            <button type="submit" class="w-full py-3 bg-transparent border border-cyan-400 text-cyan-400 rounded hover:bg-cyan-400/10 transition-all font-mono text-sm tracking-wide">
-                Send Message
-            </button>
-        </form>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-slate-950 py-8 text-center text-xs font-mono text-slate-500 border-t border-slate-900">
-        <p>Designed & Built by ASMITH PRABHAV</p>
-        <p class="mt-2 text-slate-600">&copy; 2026. All rights reserved.</p>
-    </footer>
+<footer>
+  <div class="wrap">© 2026 Asmith Prabhav. Built by hand, hosted on GitHub Pages.</div>
+</footer>
 
 </body>
 </html>
