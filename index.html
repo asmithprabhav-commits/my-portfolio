@@ -168,13 +168,11 @@
 <section class="window raised" id="about" data-icon="i-note" data-title="About Me.txt - Notepad" style="left:120px; top:28px; width:520px; height:390px">
   <div class="title"><svg><use href="#i-note"/></svg><span class="t">About Me.txt - Notepad</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
   <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
-  <div class="body sunken notepad" style="flex:1"><h1>Asmith Prabhav</h1>Building logic, line by line.
+  <div class="body sunken notepad" style="flex:1"><h1>Asmith Prabhav</h1>I'm studying Mathematics &amp; Computing. I use small Python and C++ projects to try out things I'm learning, like what you can tell from a URL or how to spot a burst of failed logins.
 
-I'm currently pursuing a B.Tech in Mathematics &amp; Computing. My journey into programming started with structured problem solving, which quickly grew into an interest in writing efficient code and building interactive software.
+This site started as a plain projects page. I used AI to help turn it into this desktop.
 
-I enjoy bridging the gap between rigorous mathematical logic and practical implementation. Lately that has meant security tools: detecting brute-force logins, spotting phishing links, hashing passwords properly and experimenting with classic ciphers.
-
-&gt; Open the Projects folder to see what I've built.</div>
+Open the Projects folder to browse the repos.</div>
 </section>
 
 <!-- PROJECTS: explorer -->
@@ -218,16 +216,12 @@ I enjoy bridging the gap between rigorous mathematical logic and practical imple
   <div class="title"><svg><use href="#i-book"/></svg><span class="t">Case Studies.txt - Notepad</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
   <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>H</u>elp</span></div>
   <div class="body sunken notepad cases" style="flex:1">
-<h2>1. Phishing URL Analyzer</h2><b>Problem:</b> people can't tell a fake link from a real one, and most phishing pages now sit on free hosting behind valid HTTPS.
-<b>Approach:</b> explainable rules (brand impersonation, typosquats, punycode, fake domains in subdomains, free hosting, and more) plus optional SSL-certificate and domain-age checks, served by a FastAPI backend.
-<b>Result:</b> measured on 790 held-out phishing URLs from the phishunt.io feed and 1000 legitimate sites: <b>98.4% precision, 62.4% recall, 0.8% false positives</b>. The first version flagged 8.6% of legitimate sites.
-<b>Learned:</b> evaluate on a source you didn't tune on. My first numbers were much worse (6.7% recall) until I saw that most live phishing uses free hosting.
+<h2>1. Link Analyzer</h2>I started with five checks in Streamlit. One of them searched the whole link for an IP address, so a version number in the path would set it off. The current checker looks for IP addresses in the hostname.
+In the saved offline test, it caught 493 of 790 phishing links and flagged 8 of 1,000 popular homepages at the medium threshold. The homepage sample was easier than real traffic.
 <a href="https://github.com/asmithprabhav-commits/LINK-ANALYZER" target="_blank" rel="noopener">View the code</a>
 
-<h2>2. Brute-Force Login Monitor</h2><b>Problem:</b> spot password-guessing attacks on a web login and on SSH, and react quickly.
-<b>Approach:</b> a sliding-window rule per IP over SQLite, live ingestion of SSH <code>auth.log</code> (survives log rotation and uses each event's real timestamp), automatic blocking, webhook alerts, JSON logs and a live Flask dashboard.
-<b>Result:</b> 36 automated tests. CI on three Python versions with CodeQL and a Docker smoke test. Replaying the sample SSH log finds the attacker (5 failures in 15 seconds).
-<b>Learned:</b> CodeQL flagged two things I'd missed: a password printed to the console, and an open-redirect pattern. Both fixed: no default credentials, and allowlist-only redirects.
+<h2>2. Brute-Force Login Monitor</h2>This started as a Flask login page that counted failures from each IP. It now reads SSH logs too.
+When you replay a log, the lines come in at once, even if the original attempts were far apart. The monitor uses the timestamps in the log to decide whether they happened in a burst. The sample SSH log raises one alert.
 <a href="https://github.com/asmithprabhav-commits/bRUTE-FORCE-" target="_blank" rel="noopener">View the code</a>
 
 <h2>3. SecureVault: auditing my own app</h2><b>Problem:</b> my Streamlit login vault had real vulnerabilities.
@@ -299,11 +293,11 @@ I enjoy bridging the gap between rigorous mathematical logic and practical imple
 const PROJECTS = [
   { name: "Phishing URL Analyzer", file: "phishscan/", icon: "i-py", lang: "Python",
     repo: "https://github.com/asmithprabhav-commits/LINK-ANALYZER",
-    text: "Scores a URL for phishing with explainable rules: brand impersonation, typosquats, punycode, fake domains in subdomains, free hosting and more. Optional SSL-certificate and domain-age checks behind an SSRF guard. Measured on live phishing feeds: 98.4% precision, 62.4% recall.",
+    text: "Checks a URL for common phishing signs and shows which rules added to the score. It does the URL checks offline by default.",
     tech: ["Python", "FastAPI", "Streamlit", "pytest", "Docker"] },
   { name: "Brute-Force Login Monitor", file: "monitor/", icon: "i-py", lang: "Python",
     repo: "https://github.com/asmithprabhav-commits/bRUTE-FORCE-",
-    text: "Detects password-guessing attacks on a web login and in SSH auth.log, live. Blocks the attacking IP, sends webhook alerts, writes JSON logs, and shows everything on a Flask dashboard. 36 tests, with CodeQL and Docker in CI.",
+    text: "Counts failed logins over time and shows alerts in a Flask dashboard. The repo includes a sample SSH log you can replay locally.",
     tech: ["Python", "Flask", "SQLite", "Docker", "GitHub Actions"] },
   { name: "SecureVault", file: "securevault/", icon: "i-py", lang: "Python",
     repo: "https://github.com/asmithprabhav-commits/securevault",
@@ -311,15 +305,15 @@ const PROJECTS = [
     tech: ["Python", "Streamlit", "bcrypt", "SQLite", "pytest"] },
   { name: "Caesar Cipher", file: "caesar.cpp", icon: "i-cpp", lang: "C++",
     repo: "https://github.com/asmithprabhav-commits/PASSWORD-MAKER",
-    text: "Encrypts, decrypts and cracks Caesar ciphers. Cracking uses frequency analysis (chi-squared). Tested on Linux and Windows with AddressSanitizer and UBSan. Try it in Demos.",
+    text: "A C++ exercise in shifting letters. I fixed a bug where shifting backward could turn letters into punctuation. Try the cipher in Demos.",
     tech: ["C++17", "CMake", "CTest"] },
   { name: "Notification Reminder", file: "notifier.py", icon: "i-py", lang: "Python",
     repo: "https://github.com/asmithprabhav-commits/notification-reminder",
-    text: "A command-line desktop reminder for Windows, macOS and Linux. Custom or friendly titles, repeating, snooze and category emoji. 15 tests.",
+    text: "A Python script that sends a desktop reminder from the terminal. You can give it a title and repeat it on an interval.",
     tech: ["Python", "plyer", "argparse", "pytest"] },
   { name: "This website", file: "index.html", icon: "i-html", lang: "HTML/CSS/JS",
     repo: "https://github.com/asmithprabhav-commits/my-portfolio",
-    text: "This desktop. Hand-written HTML, CSS and JavaScript with no frameworks or libraries. The demos run entirely in your browser, and the GitHub window reads the public GitHub API. Hosted on GitHub Pages.",
+    text: "This started as a plain projects page. I used AI to help turn it into this desktop. It still runs from one HTML file.",
     tech: ["HTML", "CSS", "JavaScript"] },
 ];
 
@@ -421,7 +415,7 @@ const CMDS = {
   help: () => say("Commands: about, projects, skills, cases, demos, contact, github, open <name>, date, clear"),
   cases: () => { say("Opening Case Studies..."); openWin("cases"); },
   demos: () => { say("Opening Demos..."); openWin("demos"); },
-  about: () => say("Asmith Prabhav. Mathematics & Computing student.\nBuilding logic, line by line."),
+  about: () => say("Asmith Prabhav. Mathematics & Computing student.\nProjects in Python and C++."),
   projects: () => PROJECTS.forEach((p, i) => say(`${String(i + 1).padStart(2)}. ${p.name.padEnd(23)} ${p.lang}`)),
   skills: () => say("Python, C++, C, HTML & CSS\nFastAPI, Flask, Streamlit, pytest, SQLite, Docker, GitHub Actions"),
   contact: () => { say("Opening Contact..."); openWin("contact"); },
