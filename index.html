@@ -82,6 +82,19 @@
   .dialog p { margin: 0 0 10px; max-width: 330px; }
   .actions { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px 10px; }
 
+  /* case studies, demos, github */
+  .cases h2 { font: 700 15px Tahoma, sans-serif; margin: 10px 0 2px; color: #000080; }
+  .tabs { display: flex; gap: 2px; padding: 4px 4px 0; }
+  .tab { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #c0c0c0 #fff; padding: 3px 10px; cursor: pointer; }
+  .tab.sel { position: relative; top: 2px; font-weight: 700; }
+  .tabpanel { border: 2px solid; border-color: #fff #000 #000 #fff; margin: 0 4px 4px; }
+  .field { font: 14px "Lucida Console", Consolas, monospace; padding: 4px; width: 100%; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+  .out { min-height: 90px; padding: 8px; white-space: pre-wrap; font: 14px "Lucida Console", Consolas, monospace; overflow: auto; }
+  .repo { padding: 6px 4px; border-bottom: 1px solid #c0c0c0; }
+  .repo b a { color: #000080; }
+  .repo small { color: #444; }
+
   /* terminal */
   .term { background: #000; color: #c0c0c0; font: 14px/1.45 "Lucida Console", Consolas, "Courier New", monospace; padding: 8px; cursor: text; flex: 1; min-height: 0; }
   .term .out { white-space: pre-wrap; word-break: break-word; }
@@ -133,6 +146,8 @@
   <symbol id="i-cpp" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M20 3v6h6" fill="#c0c0c0" stroke="#000"/><rect x="9" y="17" width="16" height="9" fill="#2e7d32"/><text x="17" y="24.5" font-family="Tahoma" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">C++</text></symbol>
   <symbol id="i-html" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M20 3v6h6" fill="#c0c0c0" stroke="#000"/><rect x="9" y="17" width="16" height="9" fill="#e65100"/><text x="17" y="24.5" font-family="Tahoma" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">HTML</text></symbol>
   <symbol id="i-start" viewBox="0 0 32 32"><rect x="3" y="3" width="12" height="12" fill="#c62828"/><rect x="17" y="3" width="12" height="12" fill="#2e7d32"/><rect x="3" y="17" width="12" height="12" fill="#1565c0"/><rect x="17" y="17" width="12" height="12" fill="#ffd800"/></symbol>
+  <symbol id="i-book" viewBox="0 0 32 32"><path d="M4 5h11c1 0 1 1 1 2v21c0-1-1-2-2-2H4z" fill="#fff" stroke="#000"/><path d="M28 5H17c-1 0-1 1-1 2v21c0-1 1-2 2-2h10z" fill="#fff" stroke="#000"/><path d="M7 10h6M7 14h6M7 18h6M19 10h6M19 14h6M19 18h6" stroke="#000080" stroke-width="1.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="20" fill="#c0c0c0" stroke="#000"/><rect x="5" y="7" width="22" height="14" fill="#008080"/><path d="M13 10v8l7-4z" fill="#ffd800" stroke="#000"/><rect x="11" y="25" width="10" height="3" fill="#808080" stroke="#000"/></symbol>
   <symbol id="i-info" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#000080" stroke-width="2"/><circle cx="16" cy="9.5" r="2" fill="#000080"/><rect x="14.3" y="13" width="3.4" height="11" fill="#000080"/></symbol>
 </svg>
 
@@ -140,9 +155,11 @@
   <button class="icon" data-open="about"><svg><use href="#i-note"/></svg><span>About Me.txt</span></button>
   <button class="icon" data-open="projects"><svg><use href="#i-folder"/></svg><span>Projects</span></button>
   <button class="icon" data-open="skills"><svg><use href="#i-skills"/></svg><span>Skills</span></button>
+  <button class="icon" data-open="cases"><svg><use href="#i-book"/></svg><span>Case Studies</span></button>
+  <button class="icon" data-open="demos"><svg><use href="#i-play"/></svg><span>Demos</span></button>
   <button class="icon" data-open="terminal"><svg><use href="#i-term"/></svg><span>Terminal</span></button>
   <button class="icon" data-open="contact"><svg><use href="#i-mail"/></svg><span>Contact</span></button>
-  <a class="icon" href="https://github.com/asmithprabhav-commits" target="_blank" rel="noopener"><svg><use href="#i-web"/></svg><span>GitHub</span></a>
+  <button class="icon" data-open="github"><svg><use href="#i-web"/></svg><span>GitHub (live)</span></button>
 </nav>
 
 <div class="wallpaper-sign"><b>Asmith Prabhav</b>Building logic, line by line.</div>
@@ -153,7 +170,7 @@
   <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
   <div class="body sunken notepad" style="flex:1"><h1>Asmith Prabhav</h1>Building logic, line by line.
 
-I'm currently pursuing my Bachelor's degree in Mathematics &amp; Computing. My journey into programming started with structured problem solving, which quickly grew into an interest in writing efficient code and building interactive software.
+I'm currently pursuing a B.Tech in Mathematics &amp; Computing. My journey into programming started with structured problem solving, which quickly grew into an interest in writing efficient code and building interactive software.
 
 I enjoy bridging the gap between rigorous mathematical logic and practical implementation. Lately that has meant security tools: detecting brute-force logins, spotting phishing links, hashing passwords properly and experimenting with classic ciphers.
 
@@ -176,14 +193,14 @@ I enjoy bridging the gap between rigorous mathematical logic and practical imple
   <div class="title"><svg><use href="#i-skills"/></svg><span class="t">Skills</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
   <div class="body" style="padding:10px 10px 4px; flex:1">
     <fieldset><legend>Languages</legend>
-      <div class="skill"><span>Python (intermediate)</span><div class="meter sunken" title="used in 5 projects"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="skill"><span>Python (intermediate)</span><div class="meter sunken" title="used in 4 projects"><i></i><i></i><i></i><i></i></div></div>
       <div class="skill"><span>C++</span><div class="meter sunken" title="used in 1 project"><i></i></div></div>
       <div class="skill"><span>C</span><div class="meter sunken" title="no public project yet"></div></div>
       <div class="skill"><span>HTML &amp; CSS</span><div class="meter sunken" title="used in 2 projects"><i></i><i></i></div></div>
       <p class="note">Bars = number of my public projects that use it.</p>
     </fieldset>
-    <fieldset><legend>Libraries</legend>Streamlit, Flask, Tkinter (GUI), NumPy, bcrypt, SQLite, plyer</fieldset>
-    <fieldset><legend>Tools &amp; concepts</legend>VS Code, Spyder, Git &amp; GitHub, algorithmic logic, security basics</fieldset>
+    <fieldset><legend>Libraries &amp; frameworks</legend>FastAPI, Flask, Streamlit, pytest, bcrypt, SQLite, Tkinter (GUI), NumPy, plyer</fieldset>
+    <fieldset><legend>Tools &amp; practices</legend>Git &amp; GitHub, GitHub Actions CI, CodeQL, Docker, CMake, VS Code, Spyder · automated testing, secure coding, log analysis</fieldset>
   </div>
 </section>
 
@@ -194,6 +211,60 @@ I enjoy bridging the gap between rigorous mathematical logic and practical imple
     <div><p>I'm open to new opportunities and collaborations.</p><p>The easiest way to reach me is through GitHub. Have a look at my work, and feel free to open an issue on any project.</p></div>
   </div>
   <div class="actions"><a class="btn" href="https://github.com/asmithprabhav-commits" target="_blank" rel="noopener">Open GitHub</a><button class="btn" data-close>OK</button></div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="window raised" id="cases" data-icon="i-book" data-title="Case Studies.txt - Notepad" hidden style="left:150px; top:40px; width:620px; height:460px">
+  <div class="title"><svg><use href="#i-book"/></svg><span class="t">Case Studies.txt - Notepad</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>H</u>elp</span></div>
+  <div class="body sunken notepad cases" style="flex:1">
+<h2>1. Phishing URL Analyzer</h2><b>Problem:</b> people can't tell a fake link from a real one, and most phishing pages now sit on free hosting behind valid HTTPS.
+<b>Approach:</b> explainable rules (brand impersonation, typosquats, punycode, fake domains in subdomains, free hosting, and more) plus optional SSL-certificate and domain-age checks, served by a FastAPI backend.
+<b>Result:</b> measured on 790 held-out phishing URLs from the phishunt.io feed and 1000 legitimate sites: <b>98.4% precision, 62.4% recall, 0.8% false positives</b>. The first version flagged 8.6% of legitimate sites.
+<b>Learned:</b> evaluate on a source you didn't tune on. My first numbers were much worse (6.7% recall) until I saw that most live phishing uses free hosting.
+<a href="https://github.com/asmithprabhav-commits/LINK-ANALYZER" target="_blank" rel="noopener">View the code</a>
+
+<h2>2. Brute-Force Login Monitor</h2><b>Problem:</b> spot password-guessing attacks on a web login and on SSH, and react quickly.
+<b>Approach:</b> a sliding-window rule per IP over SQLite, live ingestion of SSH <code>auth.log</code> (survives log rotation and uses each event's real timestamp), automatic blocking, webhook alerts, JSON logs and a live Flask dashboard.
+<b>Result:</b> 36 automated tests. CI on three Python versions with CodeQL and a Docker smoke test. Replaying the sample SSH log finds the attacker (5 failures in 15 seconds).
+<b>Learned:</b> CodeQL flagged two things I'd missed: a password printed to the console, and an open-redirect pattern. Both fixed: no default credentials, and allowlist-only redirects.
+<a href="https://github.com/asmithprabhav-commits/bRUTE-FORCE-" target="_blank" rel="noopener">View the code</a>
+
+<h2>3. SecureVault: auditing my own app</h2><b>Problem:</b> my Streamlit login vault had real vulnerabilities.
+<b>Found and fixed:</b>
+  - account takeover by re-registering an existing name;
+  - admin rights tied to the username "admin";
+  - unlimited password guessing;
+  - username enumeration by response time;
+  - Markdown injection in reviews.
+<b>Result:</b> 23 tests, including the real page run headlessly. Each fix has a test that would fail without it.
+<a href="https://github.com/asmithprabhav-commits/securevault" target="_blank" rel="noopener">View the code</a></div>
+</section>
+
+<!-- DEMOS -->
+<section class="window raised" id="demos" data-icon="i-play" data-title="Demos" hidden style="left:220px; top:60px; width:600px; height:470px">
+  <div class="title"><svg><use href="#i-play"/></svg><span class="t">Demos</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="tabs" role="tablist"><button class="tab sel" data-tab="tab-caesar" role="tab">Caesar cipher</button><button class="tab" data-tab="tab-url" role="tab">URL checker (lite)</button></div>
+  <div class="body tabpanel" id="tab-caesar" style="padding:10px 12px; flex:1">
+    <label>Text<br><textarea id="c-text" class="sunken field" rows="3">Meet me near the old library at seven tonight</textarea></label>
+    <div class="row"><label>Key <input id="c-key" class="sunken field" type="number" value="3" style="width:70px"></label>
+      <button class="btn" id="c-enc">Encrypt</button><button class="btn" id="c-dec">Decrypt</button><button class="btn" id="c-crack">Crack</button></div>
+    <div class="sunken out" id="c-out" aria-live="polite"></div>
+    <p class="note">The same logic as my <a href="https://github.com/asmithprabhav-commits/PASSWORD-MAKER" target="_blank" rel="noopener">C++ tool</a>. "Crack" tries all 26 keys and ranks them by English letter frequency (chi-squared), which shows why Caesar isn't real encryption.</p>
+  </div>
+  <div class="body tabpanel" id="tab-url" hidden style="padding:10px 12px; flex:1">
+    <label>URL<br><input id="u-in" class="sunken field" style="width:100%" value="http://paypal-login-verify.com/account"></label>
+    <div class="row"><button class="btn" id="u-go">Check</button><span class="note">Runs only in your browser. Nothing is fetched or opened.</span></div>
+    <div class="sunken out" id="u-out" aria-live="polite"></div>
+    <p class="note">A simplified subset of the rules in my <a href="https://github.com/asmithprabhav-commits/LINK-ANALYZER" target="_blank" rel="noopener">Phishing URL Analyzer</a>. The full Python version adds the Public Suffix List, typosquat detection, SSL and domain-age checks.</p>
+  </div>
+</section>
+
+<!-- GITHUB (live) -->
+<section class="window raised" id="github" data-icon="i-web" data-title="GitHub - live repositories" hidden style="left:300px; top:90px; width:560px; height:420px">
+  <div class="title"><svg><use href="#i-web"/></svg><span class="t">GitHub - live repositories</span><button class="tbtn" data-min aria-label="Minimise"></button><button class="tbtn" data-close aria-label="Close">×</button></div>
+  <div class="body sunken" id="gh-list" style="flex:1; padding:6px 8px" aria-live="polite">Loading…</div>
+  <div class="status"><div id="gh-status">Fetched live from the GitHub API</div><div><a href="https://github.com/asmithprabhav-commits" target="_blank" rel="noopener">Open profile</a></div></div>
 </section>
 
 <!-- TERMINAL -->
@@ -209,6 +280,9 @@ I enjoy bridging the gap between rigorous mathematical logic and practical imple
     <li><button data-open="about"><svg><use href="#i-note"/></svg>About Me</button></li>
     <li><button data-open="projects"><svg><use href="#i-folder"/></svg>Projects</button></li>
     <li><button data-open="skills"><svg><use href="#i-skills"/></svg>Skills</button></li>
+    <li><button data-open="cases"><svg><use href="#i-book"/></svg>Case Studies</button></li>
+    <li><button data-open="demos"><svg><use href="#i-play"/></svg>Demos</button></li>
+    <li><button data-open="github"><svg><use href="#i-web"/></svg>GitHub (live)</button></li>
     <li><button data-open="terminal"><svg><use href="#i-term"/></svg>Terminal</button></li>
     <li><button data-open="contact"><svg><use href="#i-mail"/></svg>Contact</button></li>
     <li><hr></li>
@@ -223,29 +297,29 @@ I enjoy bridging the gap between rigorous mathematical logic and practical imple
 
 <script>
 const PROJECTS = [
-  { name: "SecureVault", file: "securevault.py", icon: "i-py", lang: "Python",
-    repo: "https://github.com/asmithprabhav-commits/securevault",
-    text: "A login vault built with Streamlit. Passwords are hashed with bcrypt and stored in SQLite, and every login is written to an audit log that only the admin can view.",
-    tech: ["Python", "Streamlit", "bcrypt", "SQLite"] },
-  { name: "Brute Force Detector", file: "detector.py", icon: "i-py", lang: "Python",
-    repo: "https://github.com/asmithprabhav-commits/brute-force-detector-basic-model",
-    text: "Reads a login log and flags any IP address with 5 or more failed logins inside 60 seconds. It saves a CSV security report and shows the alerts on a small Flask dashboard.",
-    tech: ["Python", "Flask", "CSV"] },
-  { name: "Link Analyzer", file: "analyzer.py", icon: "i-py", lang: "Python",
+  { name: "Phishing URL Analyzer", file: "phishscan/", icon: "i-py", lang: "Python",
     repo: "https://github.com/asmithprabhav-commits/LINK-ANALYZER",
-    text: "Scores a URL for common phishing signs: a raw IP address instead of a domain, an '@' that hides the real destination, hyphenated domains, unusually long links and missing HTTPS.",
-    tech: ["Python", "Streamlit"] },
-  { name: "Password Maker", file: "project.cpp", icon: "i-cpp", lang: "C++",
+    text: "Scores a URL for phishing with explainable rules: brand impersonation, typosquats, punycode, fake domains in subdomains, free hosting and more. Optional SSL-certificate and domain-age checks behind an SSRF guard. Measured on live phishing feeds: 98.4% precision, 62.4% recall.",
+    tech: ["Python", "FastAPI", "Streamlit", "pytest", "Docker"] },
+  { name: "Brute-Force Login Monitor", file: "monitor/", icon: "i-py", lang: "Python",
+    repo: "https://github.com/asmithprabhav-commits/bRUTE-FORCE-",
+    text: "Detects password-guessing attacks on a web login and in SSH auth.log, live. Blocks the attacking IP, sends webhook alerts, writes JSON logs, and shows everything on a Flask dashboard. 36 tests, with CodeQL and Docker in CI.",
+    tech: ["Python", "Flask", "SQLite", "Docker", "GitHub Actions"] },
+  { name: "SecureVault", file: "securevault/", icon: "i-py", lang: "Python",
+    repo: "https://github.com/asmithprabhav-commits/securevault",
+    text: "A login vault: bcrypt hashing, password-strength rules, account lockout, role-based admin and an audit log. I audited it myself and fixed an account takeover, username enumeration and Markdown injection.",
+    tech: ["Python", "Streamlit", "bcrypt", "SQLite", "pytest"] },
+  { name: "Caesar Cipher", file: "caesar.cpp", icon: "i-cpp", lang: "C++",
     repo: "https://github.com/asmithprabhav-commits/PASSWORD-MAKER",
-    text: "A shift-cipher tool that encrypts and decrypts text with a single key. It wraps the alphabet with modulo 26 and keeps each letter's original case.",
-    tech: ["C++"] },
+    text: "Encrypts, decrypts and cracks Caesar ciphers. Cracking uses frequency analysis (chi-squared). Tested on Linux and Windows with AddressSanitizer and UBSan. Try it in Demos.",
+    tech: ["C++17", "CMake", "CTest"] },
   { name: "Notification Reminder", file: "notifier.py", icon: "i-py", lang: "Python",
     repo: "https://github.com/asmithprabhav-commits/notification-reminder",
-    text: "A command-line desktop reminder. It sets a custom title and message, can repeat on an interval, supports snoozing and adds a matching emoji for categories like plants, health or breaks.",
-    tech: ["Python", "plyer", "argparse"] },
+    text: "A command-line desktop reminder for Windows, macOS and Linux. Custom or friendly titles, repeating, snooze and category emoji. 15 tests.",
+    tech: ["Python", "plyer", "argparse", "pytest"] },
   { name: "This website", file: "index.html", icon: "i-html", lang: "HTML/CSS/JS",
     repo: "https://github.com/asmithprabhav-commits/my-portfolio",
-    text: "This desktop. Hand-written HTML, CSS and JavaScript with no frameworks or libraries. Hosted on GitHub Pages.",
+    text: "This desktop. Hand-written HTML, CSS and JavaScript with no frameworks or libraries. The demos run entirely in your browser, and the GitHub window reads the public GitHub API. Hosted on GitHub Pages.",
     tech: ["HTML", "CSS", "JavaScript"] },
 ];
 
@@ -266,6 +340,7 @@ function openWin(id) {
   w.hidden = false; w.classList.remove("min");
   focusWin(w);
   if (id === "terminal") setTimeout(() => $("#tin").focus(), 0);
+  if (id === "github" && typeof loadGitHub === "function") loadGitHub();
   closeStart();
 }
 function closeWin(w) { w.hidden = true; w.classList.remove("active"); renderTasks(); }
@@ -343,10 +418,12 @@ showProject(0);
 const out = $("#tout"), tin = $("#tin");
 const say = (txt, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = txt; out.appendChild(d); $("#term").scrollTop = 1e9; };
 const CMDS = {
-  help: () => say("Commands: about, projects, skills, contact, github, open <name>, date, clear"),
+  help: () => say("Commands: about, projects, skills, cases, demos, contact, github, open <name>, date, clear"),
+  cases: () => { say("Opening Case Studies..."); openWin("cases"); },
+  demos: () => { say("Opening Demos..."); openWin("demos"); },
   about: () => say("Asmith Prabhav. Mathematics & Computing student.\nBuilding logic, line by line."),
   projects: () => PROJECTS.forEach((p, i) => say(`${String(i + 1).padStart(2)}. ${p.name.padEnd(23)} ${p.lang}`)),
-  skills: () => say("Python (intermediate), C++, C, HTML & CSS\nStreamlit, Flask, Tkinter, NumPy, bcrypt, SQLite"),
+  skills: () => say("Python, C++, C, HTML & CSS\nFastAPI, Flask, Streamlit, pytest, SQLite, Docker, GitHub Actions"),
   contact: () => { say("Opening Contact..."); openWin("contact"); },
   github: () => { say("Opening github.com/asmithprabhav-commits ..."); window.open("https://github.com/asmithprabhav-commits", "_blank", "noopener"); },
   date: () => say(new Date().toString()),
@@ -367,6 +444,110 @@ tin.addEventListener("keydown", e => {
 });
 $("#term").addEventListener("click", () => tin.focus());
 say("Asmith Prabhav [Version 2026]\nType 'help' to see what you can do.\n");
+
+/* ---------- demo: Caesar cipher (same algorithm as the C++ tool) ---------- */
+const norm = k => ((Math.trunc(k) % 26) + 26) % 26;
+function shiftText(t, k) {
+  k = norm(k);
+  return [...t].map(ch => {
+    const c = ch.charCodeAt(0);
+    if (c >= 97 && c <= 122) return String.fromCharCode(97 + (c - 97 + k) % 26);
+    if (c >= 65 && c <= 90) return String.fromCharCode(65 + (c - 65 + k) % 26);
+    return ch;
+  }).join("");
+}
+const ENGLISH = [8.17,1.49,2.78,4.25,12.70,2.23,2.02,6.09,6.97,0.15,0.77,4.03,2.41,6.75,7.51,1.93,0.10,5.99,6.33,9.06,2.76,0.98,2.36,0.15,1.97,0.07];
+function crack(t) {
+  return [...Array(26).keys()].map(k => {
+    const p = shiftText(t, 26 - k), counts = Array(26).fill(0);
+    let n = 0;
+    for (const ch of p.toLowerCase()) { const i = ch.charCodeAt(0) - 97; if (i >= 0 && i < 26) { counts[i]++; n++; } }
+    let chi = 0;
+    if (n) for (let i = 0; i < 26; i++) { const e = ENGLISH[i] / 100 * n; chi += (counts[i] - e) ** 2 / e; }
+    return { k, chi, p };
+  }).sort((a, b) => a.chi - b.chi);
+}
+const cOut = $("#c-out"), cKey = () => Number($("#c-key").value) || 0;
+$("#c-enc").addEventListener("click", () => { cOut.textContent = shiftText($("#c-text").value, cKey()); });
+$("#c-dec").addEventListener("click", () => { cOut.textContent = shiftText($("#c-text").value, 26 - norm(cKey())); });
+$("#c-crack").addEventListener("click", () => {
+  const r = crack($("#c-text").value);
+  cOut.textContent = `Most likely key: ${r[0].k}\n${r[0].p}\n\nNext guesses:\n` + r.slice(1, 4).map(x => `  key ${x.k}: ${x.p}`).join("\n");
+});
+
+/* ---------- demo: URL checker (simplified subset of phishscan rules, no network) ---------- */
+const BRANDS = { paypal: ["paypal.com"], apple: ["apple.com", "icloud.com"], microsoft: ["microsoft.com", "live.com", "office.com"],
+  google: ["google.com", "gmail.com", "youtube.com"], amazon: ["amazon.com", "amazon.in"], netflix: ["netflix.com"],
+  facebook: ["facebook.com"], instagram: ["instagram.com"], sbi: ["sbi.co.in", "onlinesbi.sbi"], paytm: ["paytm.com"] };
+const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "rb.gy"];
+const HOSTING = ["pages.dev", "workers.dev", "vercel.app", "netlify.app", "github.io", "weebly.com", "blogspot.com", "web.app", "firebaseapp.com"];
+const ABUSED = ["zip", "mov", "xyz", "top", "tk", "click", "shop", "online", "site", "icu"];
+const WORDS = ["login", "signin", "verify", "secure", "account", "update", "password", "wallet", "kyc", "unlock"];
+function checkUrl(raw) {
+  let u;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw.trim()) ? raw.trim() : "http://" + raw.trim()); }
+  catch { return { score: 0, findings: [[0, "Not a valid URL."]] }; }
+  const f = [], host = u.hostname.toLowerCase(), labels = host.split(".");
+  const tld = labels[labels.length - 1], base = labels.slice(-2).join(".");
+  const add = (p, m) => f.push([p, m]);
+  if (["javascript:", "data:", "file:"].includes(u.protocol)) add(60, `Dangerous '${u.protocol}' scheme.`);
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(host) || host.startsWith("[")) add(30, "Raw IP address instead of a domain.");
+  if (u.username) add(25, "Contains user@host: the part before '@' hides the real site.");
+  if (u.protocol === "http:") add(10, "Not HTTPS.");
+  if (host.includes("xn--")) add(20, "Punycode domain (possible look-alike characters).");
+  if (SHORTENERS.includes(base)) add(15, "Link shortener hides the destination.");
+  if (HOSTING.some(h => host === h || host.endsWith("." + h))) add(15, "Free hosting platform anyone can publish on.");
+  if (ABUSED.includes(tld)) add(10, `.${tld} is a frequently abused top-level domain.`);
+  const tokens = (host + " " + u.pathname).toLowerCase().split(/[^a-z0-9]+/);
+  for (const [b, official] of Object.entries(BRANDS))
+    if (tokens.includes(b) && !official.some(o => host === o || host.endsWith("." + o))) { add(30, `Mentions '${b}' but the site isn't ${b}'s.`); break; }
+  const w = WORDS.filter(x => tokens.includes(x));
+  if (w.length) add(Math.min(15, 5 * w.length), `Phishing-style words: ${w.join(", ")}.`);
+  return { score: Math.min(100, f.reduce((a, [p]) => a + p, 0)), findings: f.sort((a, b) => b[0] - a[0]) };
+}
+$("#u-go").addEventListener("click", () => {
+  const r = checkUrl($("#u-in").value), level = r.score >= 50 ? "HIGH" : r.score >= 25 ? "MEDIUM" : "LOW";
+  $("#u-out").textContent = `Risk: ${r.score}/100 ${level}\n\n` + (r.findings.length ? r.findings.map(([p, m]) => `+${p}  ${m}`).join("\n") : "No strong signs found (not a guarantee of safety).");
+});
+
+/* ---------- tabs ---------- */
+$$(".tab").forEach(t => t.addEventListener("click", () => {
+  $$(".tab").forEach(x => x.classList.toggle("sel", x === t));
+  $$(".tabpanel").forEach(p => p.hidden = p.id !== t.dataset.tab);
+}));
+
+/* ---------- GitHub window: public repos from the GitHub API (rendered with textContent only) ---------- */
+let ghLoaded = false;
+async function loadGitHub() {
+  if (ghLoaded) return;
+  ghLoaded = true;
+  const list = $("#gh-list");
+  try {
+    let repos = JSON.parse(sessionStorage.getItem("gh-repos") || "null");
+    if (!repos) {
+      const res = await fetch("https://api.github.com/users/asmithprabhav-commits/repos?per_page=100&sort=updated");
+      if (!res.ok) throw new Error(res.status === 403 ? "GitHub rate limit reached, try again later" : "HTTP " + res.status);
+      repos = (await res.json()).filter(r => !r.fork && !r.archived && r.name !== "asmithprabhav-commits")
+        .map(r => ({ name: r.name, url: r.html_url, desc: r.description || "", lang: r.language || "", stars: r.stargazers_count, pushed: (r.pushed_at || "").slice(0, 10) }));
+      sessionStorage.setItem("gh-repos", JSON.stringify(repos));
+    }
+    list.textContent = "";
+    for (const r of repos) {
+      if (!String(r.url).startsWith("https://github.com/")) continue;
+      const row = document.createElement("div"), b = document.createElement("b"), a = document.createElement("a"), meta = document.createElement("small");
+      row.className = "repo"; a.href = r.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = r.name;
+      b.appendChild(a); row.appendChild(b);
+      if (r.desc) { const d = document.createElement("div"); d.textContent = r.desc; row.appendChild(d); }
+      meta.textContent = [r.lang, r.stars ? `★ ${r.stars}` : "", r.pushed ? `updated ${r.pushed}` : ""].filter(Boolean).join(" · ");
+      row.appendChild(meta); list.appendChild(row);
+    }
+    $("#gh-status").textContent = `${repos.length} public repositories (live from the GitHub API)`;
+  } catch (e) {
+    ghLoaded = false;
+    list.textContent = "Couldn't load repositories: " + e.message + ".";
+  }
+}
+$$('[data-open="github"]').forEach(b => b.addEventListener("click", loadGitHub));
 
 /* ---------- start-up: windows from #hash, or the defaults ---------- */
 const fromHash = location.hash.slice(1).split(",").filter(id => document.getElementById(id));
